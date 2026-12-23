@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical AI projects · Maker's Asylum</title>
+<meta name="description" content="Projects from the Physical AI sessions at Innovation School, Maker's Asylum: see how they were built and get the files.">
+<link rel="icon" href="https://makersasylumindia.github.io/assets/MA_Standard_Color.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Space Grotesk"; src: url("https://makersasylumindia.github.io/assets/fonts/SpaceGrotesk-Variable.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("https://makersasylumindia.github.io/assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  :root { --ink: #231F20; --yellow: #FCBF15; --body: #414042; --gray: #6b6a6b; --silver: #CCCCCC; --pale: #F8F8F8; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: var(--body); background: #fff; line-height: 1.5; }
+  h1, h2, .btn, .chip { font-family: "Space Grotesk", "Inter", sans-serif; color: var(--ink); }
+  a { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px; padding: 9px 18px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--pale); }
+  .btn.dark { background: var(--ink); color: #fff; }
+  .btn.dark:hover { background: #3a3436; }
+
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  header img { height: 52px; display: block; }
+
+  .hero { background: var(--yellow); }
+  .hero .wrap { padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+  .hero h1 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.02; margin: 0 0 12px; letter-spacing: -.02em; }
+  .hero p { font-size: 18px; color: var(--ink); max-width: 560px; margin: 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 0; }
+  .stats div { display: flex; flex-direction: column-reverse; }
+  .stats dt { font-size: 14px; color: var(--ink); }
+  .stats dd { margin: 0; font: 700 40px/1 "Space Grotesk", sans-serif; color: var(--ink); }
+
+  .controls { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--silver); }
+  .controls .wrap { padding-top: 14px; padding-bottom: 14px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input, select { font: 500 15px "Inter", sans-serif; color: var(--ink); padding: 10px 14px; border: 1px solid #8a8889; border-radius: 8px; background: #fff; min-width: 0; }
+  input { flex: 1 1 260px; }
+  .chips { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .chip { font-size: 14px; font-weight: 500; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--silver); background: #fff; cursor: pointer; white-space: nowrap; }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  main.wrap { padding-top: 22px; padding-bottom: 64px; min-height: 50vh; }
+  .count { margin: 0 0 16px; font-size: 15px; color: var(--gray); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; }
+  .card { position: relative; border: 1px solid var(--silver); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+  .card:hover { border-color: var(--ink); }
+  .shot { aspect-ratio: 4 / 3; background: var(--pale); border-bottom: 1px solid var(--silver); overflow: hidden; display: grid; place-items: center; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot.none { color: var(--gray); font-size: 14px; }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card h2 { margin: 0; font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
+  .card h2 a { text-decoration: none; }
+  .card h2 a::after { content: ""; position: absolute; inset: 0; }
+  .card p { margin: 0; font-size: 15px; }
+  .card .todo { color: var(--gray); }
+  .meta { margin-top: auto !important; padding-top: 6px; font-size: 13px !important; color: var(--gray); }
+  .live { position: relative; z-index: 1; font-weight: 600; font-size: 14px; align-self: start; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .empty { padding: 56px 0; text-align: center; }
+  .empty p { margin: 0 0 16px; font-size: 18px; color: var(--ink); }
+  footer { border-top: 1px solid var(--silver); background: var(--pale); font-size: 14.5px; }
+  footer .wrap { padding-top: 24px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; }
+  @media (max-width: 640px) {
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    header img { height: 42px; }
+    .controls { position: static; }
+    input { flex-basis: 100%; }
+    select { flex: 1; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding: 2px 16px 4px 2px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="https://www.makersasylum.com"><img src="https://makersasylumindia.github.io/assets/MA_Standard_Color.svg" alt="Maker's Asylum"></a>
+  <a class="btn dark" id="add" href="#">Add your project</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Physical AI projects</h1>
+    <p>Made in the Physical AI sessions at Innovation School, Maker's Asylum. Open any one to see how it was built and get the files.</p>
+  </div>
+  <dl class="stats" id="stats"></dl>
+</div></section>
+
+<div class="controls" id="controls"><div class="wrap">
+  <div class="row">
+    <input id="q" type="search" placeholder="Search projects" aria-label="Search projects">
+    <select id="program" aria-label="Program"><option value="">All programs</option></select>
+    <select id="sort" aria-label="Sort by"><option value="new">Recently updated</option><option value="az">A to Z</option></select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Category"></div>
+</div></div>
+
+<main class="wrap">
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><p id="emptytext">No projects match.</p><button class="btn" id="clear">Clear filters</button></div>
+</main>
+
+<footer><div class="wrap">
+  <span>Maker's Asylum · make. break. create.</span>
+  <a id="repo" href="https://github.com/MakersAsylumIndia">All files on GitHub</a>
+</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const TODO = 'Needs a write-up';
+let all = [], category = '';
+
+function card(p) {
+  const shot = el('div', { className: 'shot' + (p.cover ? '' : ' none') });
+  if (p.cover) shot.append(el('img', { src: p.cover, alt: '', loading: 'lazy' })); else shot.append('No photo yet');
+  const body = el('div', { className: 'body' }, el('h2', {}, el('a', { href: p.url, textContent: p.title })));
+  body.append(p.summary ? el('p', { textContent: p.summary }) : el('p', { className: 'todo', textContent: 'No description yet.' }));
+  if (p.live) body.append(el('a', { className: 'live', href: p.live, textContent: 'Try it online' }));
+  const meta = el('p', { className: 'meta' });
+  [p.by && 'By ' + p.by, p.program, p.contains.join(', ')].filter(Boolean)
+    .forEach((t, i) => { if (i) meta.append(el('br')); meta.append(t); });
+  body.append(meta);
+  return el('article', { className: 'card' }, shot, body);
+}
+
+function render() {
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), program = $('program').value;
+  const hits = all.filter(p =>
+    (!category || (category === TODO ? !p.summary : p.category === category)) &&
+    (!program || p.program === program) && words.every(w => p.text.includes(w)));
+  // finished write-ups first, then those with a photo, then by date
+  const rank = p => (p.summary ? 2 : 0) + (p.cover ? 1 : 0);
+  hits.sort($('sort').value === 'az' ? (a, b) => a.title.localeCompare(b.title)
+    : (a, b) => rank(b) - rank(a) || b.updated.localeCompare(a.updated) || a.title.localeCompare(b.title));
+  $('grid').replaceChildren(...hits.map(card));
+  $('count').textContent = hits.length === all.length ? `${all.length} project${all.length === 1 ? '' : 's'}` : `${hits.length} of ${all.length} projects`;
+  $('empty').hidden = hits.length > 0;
+  for (const c of $('chips').children) c.setAttribute('aria-pressed', c.value === category);
+  const q = new URLSearchParams();
+  if ($('q').value) q.set('q', $('q').value);
+  if (program) q.set('program', program);
+  if (category) q.set('category', category);
+  try { history.replaceState(null, '', q.size ? '?' + q : location.pathname); } catch {}
+}
+
+fetch('projects.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  const base = `https://github.com/${d.repo}`;
+  $('repo').href = base;
+  $('add').href = base + '#add-your-project';
+  all = d.projects;
+  for (const p of all) p.text = [p.title, p.summary, p.by, p.program, p.category, ...p.contains].join(' ').toLowerCase();
+  if (!all.length) {
+    $('controls').hidden = $('clear').hidden = true;
+    $('emptytext').textContent = 'No projects here yet. Yours could be the first.';
+    $('empty').append(el('a', { className: 'btn', href: $('add').href, textContent: 'See how to add one' }));
+    $('empty').hidden = false;
+    return;
+  }
+  $('program').hidden = new Set(all.map(p => p.program).filter(Boolean)).size < 2;
+  const programs = [...new Set(all.map(p => p.program).filter(Boolean))].sort();
+  programs.forEach(p => $('program').append(el('option', { value: p, textContent: p })));
+  const used = d.categories.filter(c => all.some(p => p.category === c));
+  const chips = ['', ...used, ...(all.some(p => !p.summary) ? [TODO] : [])];
+  chips.forEach(c => $('chips').append(el('button', { className: 'chip', type: 'button', value: c, textContent: c || 'All', onclick() { category = c; render(); } })));
+  for (const [n, label] of [[all.length, all.length === 1 ? 'project' : 'projects'], [all.filter(p => p.contains.includes('Code')).length, 'with code'], [all.filter(p => p.contains.includes('CAD')).length, 'with CAD files']])
+    if (n) $('stats').append(el('div', {}, el('dt', { textContent: label }), el('dd', { textContent: n })));
+  const q = new URLSearchParams(location.search);
+  $('q').value = q.get('q') || '';
+  if (programs.includes(q.get('program'))) $('program').value = q.get('program');
+  if (chips.includes(q.get('category'))) category = q.get('category');
+  $('q').oninput = $('program').onchange = $('sort').onchange = render;
+  $('clear').onclick = () => { $('q').value = $('program').value = category = ''; render(); };
+  render();
+}).catch(() => { $('empty').hidden = false; $('clear').hidden = true; $('emptytext').textContent = "The project list didn't load. Refresh the page to try again."; });
+</script>
+</body>
+</html>

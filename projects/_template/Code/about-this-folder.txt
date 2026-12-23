@@ -1,0 +1,1 @@
+Your programs. Remove Wi-Fi passwords and API keys first.

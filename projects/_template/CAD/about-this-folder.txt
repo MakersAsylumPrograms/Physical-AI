@@ -1,0 +1,1 @@
+3D models and laser-cutting files, such as STL, STEP, FCStd and DXF.
