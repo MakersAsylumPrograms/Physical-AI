@@ -21,21 +21,4 @@ Your project shows up on the website in a few minutes. If GitHub asks you to ope
 
 Stuck? Ask a mentor.
 
-## No AI? Do it yourself
-
-Make a folder with your project's name. Put in your code, a photo called `cover.jpg`, and a file called `README.md` that looks like this:
-
-```markdown
-# Plant Watcher
-
-A camera that spots when a plant is thirsty and waters it.
-
-Made by: Asha and Rohan
-Category: AI & sensing
-```
-
-Then do step 3.
-
----
-
 Mentors: see [how this repo works](scripts/README.md). Projects are shared under the [GPL-3.0 licence](LICENSE).
