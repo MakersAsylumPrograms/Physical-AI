@@ -13,6 +13,12 @@ You only need a browser and a GitHub account.
 
 If you aren't in the Maker's Asylum GitHub team, GitHub makes you a copy and asks you to open a pull request. Someone from the team then approves it.
 
+### Or let an AI prepare it
+
+Give [`AGENTS.md`](AGENTS.md) to any AI assistant, along with your project files, and say "Prepare my project using this file". It asks for anything missing, writes the README and gives you a folder to upload in step 3. Check the result before you upload it.
+
+If your AI can open links, you can paste this instead of the file: `https://raw.githubusercontent.com/MakersAsylumPrograms/Physical-AI/main/AGENTS.md`
+
 ### What the README needs
 
 Copy this and change it:
